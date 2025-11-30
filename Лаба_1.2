@@ -1,0 +1,95 @@
+using System;
+
+namespace Task_3
+{
+    class Employee
+    {
+        public string FirstName { get; }
+        public string LastName { get; }
+
+        public string Position { get; set; }
+        public int ExperienceYears { get; set; }
+
+        public Employee(string lastName, string firstName)
+        {
+            LastName = lastName;
+            FirstName = firstName;
+        }
+
+        public decimal CalculateSalary()
+        {
+            decimal baseSalary;
+
+           
+            switch (Position?.ToLower())
+            {
+                case "junior":
+                    baseSalary = 20000m;
+                    break;
+                case "middle":
+                    baseSalary = 35000m;
+                    break;
+                case "senior":
+                    baseSalary = 50000m;
+                    break;
+                default:
+                    // Якщо посаду написали якось інакше
+                    baseSalary = 25000m;
+                    break;
+            }
+
+          
+            decimal percentBonus = Math.Min(ExperienceYears * 3, 30);
+            decimal bonus = baseSalary * percentBonus / 100m;
+
+            return baseSalary + bonus;
+        }
+
+        public decimal CalculateTax(decimal salary)
+        {
+            decimal taxRate = 0.195m; // 19.5%
+            return salary * taxRate;
+        }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.Write("Введіть прізвище співробітника: ");
+            string lastName = Console.ReadLine();
+
+            Console.Write("Введіть ім'я співробітника: ");
+            string firstName = Console.ReadLine();
+
+            Employee employee = new Employee(lastName, firstName);
+
+            Console.Write("Введіть посаду (Junior/Middle/Senior або інша): ");
+            employee.Position = Console.ReadLine();
+
+            Console.Write("Введіть стаж (років): ");
+            if (!int.TryParse(Console.ReadLine(), out int exp) || exp < 0)
+            {
+                Console.WriteLine("Некоректно вказаний стаж. Використаємо 0 років.");
+                exp = 0;
+            }
+
+            employee.ExperienceYears = exp;
+
+            decimal salary = employee.CalculateSalary();
+            decimal tax = employee.CalculateTax(salary);
+
+            Console.WriteLine("\n--- Інформація про співробітника ---");
+            Console.WriteLine($"Прізвище: {employee.LastName}");
+            Console.WriteLine($"Ім'я: {employee.FirstName}");
+            Console.WriteLine($"Посада: {employee.Position}");
+            Console.WriteLine($"Стаж: {employee.ExperienceYears} років");
+            Console.WriteLine($"Оклад (нарахований): {salary:F2} грн");
+            Console.WriteLine($"Податковий збір (19.5%): {tax:F2} грн");
+            Console.WriteLine($"До виплати: {salary - tax:F2} грн");
+
+            Console.WriteLine("\n Натисніть будь-яку клавішу для виходу...");
+            Console.ReadKey();
+        }
+    }
+}

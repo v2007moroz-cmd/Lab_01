@@ -1,0 +1,87 @@
+using System;
+
+namespace Task_1
+{
+    class Address
+    {
+        private string _index;
+        private string _country;
+        private string _city;
+        private string _street;
+        private string _house;
+        private string _apartment;
+
+        public string Index
+        {
+            get => _index;
+            set => _index = value;
+        }
+
+        public string Country
+        {
+            get => _country;
+            set => _country = value;
+        }
+
+        public string City
+        {
+            get => _city;
+            set => _city = value;
+        }
+
+        public string Street
+        {
+            get => _street;
+            set => _street = value;
+        }
+
+        public string House
+        {
+            get => _house;
+            set => _house = value;
+        }
+
+        public string Apartment
+        {
+            get => _apartment;
+            set => _apartment = value;
+        }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Address address = new Address();
+
+            Console.Write("Введіть індекс: ");
+            address.Index = Console.ReadLine();
+
+            Console.Write("Введіть країну: ");
+            address.Country = Console.ReadLine();
+
+            Console.Write("Введіть місто: ");
+            address.City = Console.ReadLine();
+
+            Console.Write("Введіть вулицю: ");
+            address.Street = Console.ReadLine();
+
+            Console.Write("Введіть номер будинку: ");
+            address.House = Console.ReadLine();
+
+            Console.Write("Введіть номер квартири: ");
+            address.Apartment = Console.ReadLine();
+
+            Console.WriteLine("\n--- Поштова адреса ---");
+            Console.WriteLine($"Індекс: {address.Index}");
+            Console.WriteLine($"Країна: {address.Country}");
+            Console.WriteLine($"Місто: {address.City}");
+            Console.WriteLine($"Вулиця: {address.Street}");
+            Console.WriteLine($"Будинок: {address.House}");
+            Console.WriteLine($"Квартира: {address.Apartment}");
+
+            Console.WriteLine("\n Натисніть будь-яку клавішу для виходу...");
+            Console.ReadKey();
+        }
+    }
+}

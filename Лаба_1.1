@@ -1,0 +1,108 @@
+using System;
+
+namespace Task_2
+{
+    class Converter
+    {
+        private double _usd;
+        private double _eur;
+        private double _pln;
+
+        public Converter(double usd, double eur, double pln)
+        {
+            _usd = usd;
+            _eur = eur;
+            _pln = pln;
+        }
+
+        
+        public double FromUahToUsd(double amount) => amount / _usd;
+        public double FromUahToEur(double amount) => amount / _eur;
+        public double FromUahToPln(double amount) => amount / _pln;
+
+        
+        public double FromUsdToUah(double amount) => amount * _usd;
+        public double FromEurToUah(double amount) => amount * _eur;
+        public double FromPlnToUah(double amount) => amount * _pln;
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            
+            Converter converter = new Converter(40.0, 42.0, 9.5);
+
+            Console.WriteLine("Оберіть тип операції:");
+            Console.WriteLine("1 - з гривні в іноземну валюту");
+            Console.WriteLine("2 - з іноземної валюти в гривню");
+            Console.Write("Ваш вибір (1/2): ");
+
+            string operationInput = Console.ReadLine();
+
+            if (operationInput != "1" && operationInput != "2")
+            {
+                Console.WriteLine("Невірний вибір операції.");
+                return;
+            }
+
+            Console.Write("Оберіть валюту (USD / EUR / PLN): ");
+            string currency = Console.ReadLine()?.Trim().ToUpper();
+
+            if (currency != "USD" && currency != "EUR" && currency != "PLN")
+            {
+                Console.WriteLine("Невірно обрана валюта.");
+                return;
+            }
+
+            Console.Write("Введіть суму: ");
+            if (!double.TryParse(Console.ReadLine(), out double amount) || amount < 0)
+            {
+                Console.WriteLine("Некоректна сума.");
+                return;
+            }
+
+            double result = 0;
+
+            if (operationInput == "1")
+            {
+                
+                switch (currency)
+                {
+                    case "USD":
+                        result = converter.FromUahToUsd(amount);
+                        break;
+                    case "EUR":
+                        result = converter.FromUahToEur(amount);
+                        break;
+                    case "PLN":
+                        result = converter.FromUahToPln(amount);
+                        break;
+                }
+
+                Console.WriteLine($"{amount} UAH = {result:F2} {currency}");
+            }
+            else
+            {
+                
+                switch (currency)
+                {
+                    case "USD":
+                        result = converter.FromUsdToUah(amount);
+                        break;
+                    case "EUR":
+                        result = converter.FromEurToUah(amount);
+                        break;
+                    case "PLN":
+                        result = converter.FromPlnToUah(amount);
+                        break;
+                }
+
+                Console.WriteLine($"{amount} {currency} = {result:F2} UAH");
+            }
+
+            Console.WriteLine("\nНатисніть будь-яку клавішу для виходу...");
+            Console.ReadKey();
+        }
+    }
+}
